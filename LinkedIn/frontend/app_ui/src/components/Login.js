@@ -12,7 +12,7 @@ export default function Login({children}){
     const [email,setEmail] = useState('')
     const navigate = useNavigate();
     const [Error,setError] = useState('')
-    
+
     const handleLogin = async ()=>{
         await get_csrf()
         const csrfToken =  Cookies.get('csrftoken')
