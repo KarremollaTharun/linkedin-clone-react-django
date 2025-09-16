@@ -15,39 +15,21 @@ export default function New_Job(){
  
    
     const Post_job = async () => {
-        await get_csrf()
-        const csrfToken =  Cookies.get('csrftoken')
+       
         
         try{
             const res = await axios.post('http://127.0.0.1:8000/new_job/',{Title,Company,Description,Salary,Location},{
                 withCredentials : true,
                 headers : {
                     "Content-Type" : "application/json",
-                     "X-CSRFToken": csrfToken,
                 }
             })
-            console.log("res",res.data)
+    
             navigate("/Jobs")
     }catch(error){
         
         console.log(Error)
     }}
-
-    const get_csrf = async () => {
-        try{
-        const res = await axios.get("http://127.0.0.1:8000/csrf/",{
-            withCredentials : true
-        })
-          Cookies.set("csrftoken", res.data.csrfToken);
-    
-    }catch(error){
-        console.log("csrf error" , error)
-
-    }}
-
-    useEffect(() => {
-        get_csrf();
-    },[]);
 
 
     return (

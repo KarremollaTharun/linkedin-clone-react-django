@@ -7,6 +7,8 @@ import edit from './edit.png'
 
 axios.defaults.withCredentials = true;
 
+const token = localStorage.getItem("token");
+
 export default function Profile() {
   const [data, setData] = useState({});
   const [bio, setBio] = useState('');
@@ -24,10 +26,12 @@ export default function Profile() {
     }
   };
 
-  // fetch user data
+
 const fetch_user = async () => {
     try {
-      const res = await axios.get("http://127.0.0.1:8000/user/");
+      const res = await axios.get("http://127.0.0.1:8000/user/",{headers : {
+          'Authorization' : `Bearer ${token}`
+        }});
       setData(res.data.user);
       setBio(res.data.profile[0].bio)
       setProfilePic(res.data.profile[0].pic)
@@ -45,11 +49,8 @@ const fetch_user = async () => {
     fetch_user();
   }, []);
 
-  // upload file
+ 
   const handleUpload = async () => {
-    await getCSRFToken();
-    const csrfToken = Cookies.get("csrftoken");
-
     if (!file) {
       alert("Please select an image first");
       return;
@@ -62,7 +63,7 @@ const fetch_user = async () => {
       const res = await axios.post("http://127.0.0.1:8000/upload/", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
-          "X-CSRFToken": csrfToken,
+     
         },
         withCredentials: true,
       });
@@ -76,29 +77,18 @@ const fetch_user = async () => {
   };
 
   const addBio = async() => {
-    await getCSRFToken();
-    const csrfToken = Cookies.get('csrftoken')
     const res = await axios.post("http://127.0.0.1:8000/addBio/",{bio},{
       withCredentials : true,
       headers : {
-          "Content-Type" : "application/json",
-            "X-CSRFToken": csrfToken,
+          "Content-Type" : "application/json",          
+          'Authorization' : `Bearer ${token}`
+        
       }
     })
     
   }
 
 
-
-  // get csrf token
-  const getCSRFToken = async () => {
-    try {
-      const res = await axios.get("http://127.0.0.1:8000/csrf/");
-      console.log("csrf :", res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
   return (
     <div className={styles.profDiv}>

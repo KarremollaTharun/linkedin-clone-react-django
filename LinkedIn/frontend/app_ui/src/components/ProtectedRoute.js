@@ -4,6 +4,8 @@ import axios from "axios";
 
 axios.defaults.withCredentials = true;
 
+const token = localStorage.getItem("token");
+
 export default function ProtectedRoute({ children }) {
   const [authData, setAuthData] = useState({isAuth : null, user : null});
   
@@ -12,8 +14,13 @@ export default function ProtectedRoute({ children }) {
     const verifyUser = async () => {
       try {
         const res = await axios.get(
-          "https://django-6-0st0.onrender.com/verify/",
-          { withCredentials: true }
+          "http://127.0.0.1:8000/verify/",
+          { withCredentials: true,
+            headers : {
+               'Authorization' : `Bearer ${token}`
+            }
+           },
+         
         );
 
         if (res.data.authenticated) {

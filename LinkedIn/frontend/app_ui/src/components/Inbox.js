@@ -2,23 +2,32 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import styles from './Inbox.module.css';
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-export default function Inbox(){
+const token = localStorage.getItem("token");
+
+export default function Inbox() {
     const [search,setSearch] = useState('')
     const [users,setUsers] = useState([])
     const [current_user,setCurrentUser] = useState('')
-   
+    const navigate = useNavigate()
 
     const sortedUsers = [...users].sort(
-  (a, b) => new Date(b.timestamp) - new Date(a.timestamp) // latest first
+  (a, b) => new Date(b.timestamp) - new Date(a.timestamp) 
 );
-console.log('sorted : ',sortedUsers)
+
     const fetch_users = async() => {
-        const res = await axios.get("http://127.0.0.1:8000/all_users/",{params : {search : search}})
-            console.log(res.data)        
+      try {
+        const res = await axios.get("http://127.0.0.1:8000/all_users/",{params : {search : search},
+        headers : {
+            'Authorization' : `Bearer ${token}`
+        }})
+            
          setUsers(res.data.users)
          setCurrentUser(res.data.current_user)
-    }
+    }catch(error){
+      navigate("/Login")
+    }}
 
     useEffect (() =>
     {

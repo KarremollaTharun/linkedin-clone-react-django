@@ -14,18 +14,18 @@ export default function Login({children}){
     const [Error,setError] = useState('')
 
     const handleLogin = async ()=>{
-        await get_csrf()
-        const csrfToken =  Cookies.get('csrftoken')
+   
      
         try {
                 const res = await axios.post('http://127.0.0.1:8000/login/',{email, password},{
                     withCredentials : true,
                     headers : {
                         "Content-Type" : "application/json",
-                        "X-CSRFToken": csrfToken,
+                        // "X-CSRFToken": csrfToken,
                     }
                 });
-                console.log("Login successful");
+                console.log(res.data.token);
+                localStorage.setItem("token",res.data.token)
                 navigate("/Home")
             }
         catch(error){
@@ -33,21 +33,6 @@ export default function Login({children}){
             console.log("error : ",error)
         }
     }
-
-    const get_csrf = async () => {
-            try{
-            const res = await axios.get('http://127.0.0.1:8000/csrf/',{
-                withCredentials : true
-            })
-            Cookies.set("csrftoken", res.data.csrfToken);
-      console.log("csrf ::",res.data.csrfToken)
-        
-        }catch(error){
-            console.log("csrf error" , error)
-
-        }
-    }
-
 
     return (
         <div >

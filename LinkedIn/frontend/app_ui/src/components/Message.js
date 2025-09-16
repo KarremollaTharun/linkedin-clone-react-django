@@ -5,16 +5,20 @@ import Cookies from 'js-cookie';
 import axios from "axios";
 import { useRef } from "react";
 
+const token = localStorage.getItem("token");
+
 export default function Message() {
     const [message,setMessage] = useState('')
     const location = useLocation();
     const { user,current_user } = location.state || {};
     const [old_msgs,setOldMsgs] = useState([])
-    
-    
+ 
 
     const display_Msgs = async() => {
-        const res = await axios.get('http://127.0.0.1:8000/display_Msgs/',{ params : {receiver : user.id}})
+        const res = await axios.get('http://127.0.0.1:8000/display_Msgs/',{ params : {receiver : user.id},
+        headers : {
+          'Authorization' : `Bearer ${token}`
+        }})
 
         setOldMsgs(res.data.output)
     }
@@ -22,10 +26,10 @@ export default function Message() {
     display_Msgs(); 
 
     const interval = setInterval(() => {
-      display_Msgs(); // fetch every 3 seconds
+      display_Msgs();
     }, 3000);
 
-    return () => clearInterval(interval); // cleanup
+    return () => clearInterval(interval);
   }, [user.id]);
 
     const handleSend = async(receiver) => {
@@ -33,13 +37,13 @@ export default function Message() {
             return;
         }
         try {
-        await get_csrf();
-        const csrfToken = Cookies.get('csrftoken')
+      
         const res = await axios.post("http://127.0.0.1:8000/send_message/",{receiver,message},{
            withCredentials : true,
                     headers : {
                         "Content-Type" : "application/json",
-                        "X-CSRFToken": csrfToken,
+                        // "X-CSRFToken": csrfToken,
+                          'Authorization' : `Bearer ${token}`
                     }
         } )
         display_Msgs();
@@ -47,19 +51,6 @@ export default function Message() {
     }catch(error){
         console.log("errorrr : ",error)
     }}
-
-     const get_csrf = async () => {
-            try{
-            const res = await axios.get('http://127.0.0.1:8000/csrf/',{
-                withCredentials : true
-            })
-            Cookies.set("csrftoken", res.data.csrfToken);
-        console.log("CSRF set:", res.data.csrfToken);
-        
-        }catch(error){
-            console.log("csrf error" , error)
-
-        }}
 
         const handleChange = async(e) =>{
             setMessage(e.target.value)

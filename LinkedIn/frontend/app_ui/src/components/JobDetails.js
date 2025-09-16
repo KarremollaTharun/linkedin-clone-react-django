@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import styles from "./JobDetails.module.css";
 import { useLocation } from "react-router-dom";
 
+const token = localStorage.getItem("token"); 
+
 export default function JobDetails(props){
         const location = useLocation();
         const [Job,setJob] = useState([])
@@ -13,13 +15,12 @@ export default function JobDetails(props){
        const applyForJobs = async(jobId) => {
 
         try{
-        getCSRFToken();
-        const csrfToken = Cookies.get("csrftoken")
+      
         const res = await axios.post('http://127.0.0.1:8000/apply/',{jobId},{
             withCredentials : true,
             headers: {
           "Content-Type": "application/json",
-          "X-CSRFToken": csrfToken, 
+            'Authorization' : `Bearer ${token}`
         },
         })
         setApplied(res.data.applied)
@@ -29,8 +30,11 @@ export default function JobDetails(props){
     }
 
         const fetch_job = async () => {
-            console.log('props',props.JobId)
-            const res = await axios.get("http://127.0.0.1:8000/fetch_jobs",{params : {jobid : props.JobId}})
+            
+            const res = await axios.get("http://127.0.0.1:8000/fetch_jobs",{params : {jobid : props.JobId},
+            headers : {
+                   'Authorization' : `Bearer ${token}`
+            }})
       
             setJob(res.data.jobs)
             setApplied(res.data.is_applied)
@@ -42,15 +46,6 @@ export default function JobDetails(props){
 
    },[props.JobId]);
 
-    const getCSRFToken = async()=>{
-
-        try {
-        const res = await axios.get('http://127.0.0.1:8000/csrf/')
-        Cookies.set("csrftoken",res.data.csrfToken)
-    }catch(error){
-        console.log(error)
-    }
-}
     if (!Job) {
     return <p>Loading...</p>; 
   }

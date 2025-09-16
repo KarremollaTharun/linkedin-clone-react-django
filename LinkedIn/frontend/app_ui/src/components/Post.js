@@ -3,7 +3,7 @@ import Cookies from 'js-cookie';
 import { useState, useEffect, use } from "react";
 import imageicon from './imageicon.png';
 
-
+const token = localStorage.getItem("token");
 export default function Post(){
     const [feed,setFeed] = useState('')
     const [caption,setCaption] = useState('')
@@ -14,13 +14,6 @@ export default function Post(){
 };
 
     const handleSubmit = async() =>{
-    await getCSRFToken();
-    const csrfToken = Cookies.get('csrftoken')
-
-    //   if (!feed) {
-    //   alert("Please select an image first");
-    //   return;
-    // }
 
      const formData = new FormData();
     formData.append("Picture", feed);
@@ -30,7 +23,8 @@ export default function Post(){
     const res = await axios.post('http://127.0.0.1:8000/Create_post/',formData,{
         headers: {
           "Content-Type": "multipart/form-data",
-          "X-CSRFToken": csrfToken,
+
+          'Authorization' : `Bearer ${token}`
         },
         withCredentials: true,
       });
@@ -40,17 +34,6 @@ export default function Post(){
     console.log('error : ',error)
   }
 }
-
-        const getCSRFToken = async()=>{
-  
-          try {
-          const res = await axios.get('http://127.0.0.1:8000/csrf/')
-          Cookies.set("csrftoken",res.data.csrfToken)
-          console.log("csrf jnds : " , res.data)
-      }catch(error){
-          console.log(error)
-      }
-  }
     return (       
          <div
            style={{

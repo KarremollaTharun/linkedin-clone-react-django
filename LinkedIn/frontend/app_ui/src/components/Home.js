@@ -7,15 +7,20 @@ import comment from './comment.png';
 import repeat from './repeat.png';
 import send from './send.png';
 import Post from './Post';
+
 export default function Home( {user}) {
   const [posts,setPosts] = useState([])
   const [show, setShow] = useState(false)
   const [current_user,setCurrentUser] = useState([])
   const navigate = useNavigate()
 
-
+const token = localStorage.getItem("token");
 const getPosts = async() => {
-  const res = await axios.get('http://127.0.0.1:8000/get_posts/')
+  const res = await axios.get('http://127.0.0.1:8000/get_posts/',
+    { headers : {
+      'Authorization' : `Bearer ${token}`
+    }}
+  )
 setPosts(res.data.posts)
 setCurrentUser(res.data.current_user)
 
@@ -25,8 +30,13 @@ useEffect(() => {
   getPosts();
 },[])
 
-const handleBack = () => {
-  console.log("ajsfdj")
+const handleLike = async()=>{
+  const post_id = 1
+  const res = await axios.post('http://127.0.0.1:8000/like_post',{post_id},{
+    headers : {
+        'Authorization' : `Bearer ${token}`
+    }
+  })
 }
 
   if (!user) {
@@ -61,14 +71,14 @@ const handleBack = () => {
             </div>
             </div>
             
-            <p  style={{'margin-left' : '10px'}}>{post.caption}</p>
+            <p  style={{'marginLeft' : '10px'}}>{post.caption}</p>
             <div className={styles.Post}>
         {post.feed &&     <li><img  className={styles.image} src={`http://127.0.0.1:8000/${post.feed}`} alt='posted' ></img></li>}
              
             </div>
             
             <div className={styles.icons} >
-              <p className={styles.icon}><img  src={like} width={15}/><span>Like</span></p>
+              <p className={styles.icon}><img  src={like} width={15} onClick={handleLike}/><span>Like</span></p>
                <p className={styles.icon}><img src={comment} width={20}/><span>comment</span></p>
               <p className={styles.icon}><img src={repeat} width={20}/><span>Repost</span></p>
                <p className={styles.icon}><img src={send} width={15}/><span>Send</span></p>

@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 
 
 axios.defaults.withCredentials = true; 
+const token = localStorage.getItem("token");
 
 export default function Account({ children }){
     const [username,setUsername] = useState('')
@@ -22,10 +23,6 @@ export default function Account({ children }){
     
 
     const handSubmit = async () => {
-        await get_csrf()
-        const csrfToken =  Cookies.get('csrftoken')
-        console.log(csrfToken)
-
         try {
         const res = await axios.post("http://127.0.0.1:8000/create_acc/",
             {username,email,password,is_recruiter},
@@ -33,9 +30,8 @@ export default function Account({ children }){
                 withCredentials : true,
                 headers : {
                     "Content-Type" : "application/json",
-                     "X-CSRFToken": csrfToken,
-
-                }
+                        'Authorization' : `Bearer ${token}`
+                                    }
             }
         )
         navigate("/Login")
@@ -49,21 +45,6 @@ export default function Account({ children }){
     }
     }
 
-    const get_csrf = async () => {
-        try{
-        const res = await axios.get("http://127.0.0.1:8000/csrf/",{
-            withCredentials : true
-        })
-          Cookies.set("csrftoken", res.data.csrfToken);
-    console.log("CSRF set:", res.data.csrfToken);
-    }catch(error){
-        console.log("csrf error" , error)
-
-    }}
-
-    useEffect(() => {
-        get_csrf();
-    },[]);
 
     return (
         <div>

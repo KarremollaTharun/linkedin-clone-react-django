@@ -55,3 +55,21 @@ class CustomUserCreationForm(UserCreationForm):
     class Meta: 
         model = User
         fields = ("username", "email", "password1", "password2")
+
+class Saved(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='saved')
+    job = models.ForeignKey(Jobs,on_delete=models.CASCADE,related_name='job')
+
+    class Meta:
+        unique_together = ('user','job')
+
+
+class Likes(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE)
+    post = models.ForeignKey(Posts,on_delete=models.CASCADE)
+    liked_at = models.DateTimeField(auto_now_add=True)
+
+    
+    class Meta:
+        unique_together = ('user','post')
+    

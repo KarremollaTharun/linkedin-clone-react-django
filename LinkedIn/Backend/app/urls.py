@@ -1,11 +1,11 @@
 from django.urls import path
-from .views import get_posts,Create_post,display_Msgs,send_message,fetch_all_users,verify_password,get_csrf_token,create_account,verify,log_out,fetch_jobs,new_job,apply,upload_profile,appied_Jobs,addBio,fetch_user
+from .views import like_post,get_posts,Create_post,display_Msgs,send_message,fetch_all_users,verify_password,create_account,verify,log_out,fetch_jobs,new_job,apply,upload_profile,appied_Jobs,addBio,fetch_user
 
 urlpatterns =[
    
     path('create_acc/',create_account,name= 'create_acc'),
     path('login/',verify_password,name='password'),
-    path('csrf/',get_csrf_token),
+   # path('csrf/',get_csrf_token),
     path('verify/',verify,name="verify"),
     path('logout/',log_out,name='logout'),
     path('fetch_jobs/',fetch_jobs,name="jobs"),
@@ -20,7 +20,7 @@ urlpatterns =[
     path('Create_post/',Create_post,name='Create_post'),
     path('display_Msgs/',display_Msgs,name='display_Msgs'),
     path('get_posts/',get_posts,name='get_posts'),
-    
+    path('like_post',like_post)
 
 
 ]
