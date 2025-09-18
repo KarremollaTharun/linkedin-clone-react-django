@@ -4,9 +4,10 @@ import axios from "axios";
 
 axios.defaults.withCredentials = true;
 
-const token = localStorage.getItem("token");
 
 export default function ProtectedRoute({ children }) {
+  
+const token = localStorage.getItem("token");
   const [authData, setAuthData] = useState({isAuth : null, user : null});
   
   console.log("authdata : ",authData)

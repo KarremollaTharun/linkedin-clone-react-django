@@ -7,6 +7,8 @@ import comment from './comment.png';
 import repeat from './repeat.png';
 import send from './send.png';
 import Post from './Post';
+import thumbup from './thumb-up.png';
+
 
 export default function Home( {user}) {
   const [posts,setPosts] = useState([])
@@ -30,14 +32,21 @@ useEffect(() => {
   getPosts();
 },[])
 
-const handleLike = async()=>{
-  const post_id = 1
+const handleLike = async(post_id)=>{
+  try{
   const res = await axios.post('http://127.0.0.1:8000/like_post',{post_id},{
-    headers : {
+    headers : {  
         'Authorization' : `Bearer ${token}`
     }
   })
-}
+  console.log(res.data)
+  setPosts((prevPosts) => 
+      prevPosts.map((post)=> post.id === post_id ? {...post, count : post.count+1} : post));
+
+}catch(error){
+  console.log(error.response.data.message)  
+
+}}
 
   if (!user) {
     return <h1 className={styles.loading}>LinkedIn</h1>;
@@ -62,7 +71,7 @@ const handleLike = async()=>{
           {posts.map((post) => (
             <div key ={post.id} className={post.feed ? styles.PostImage : styles.PostThoughts}>
              <div className={styles.profileCard}>
-            <img className={styles.profile} src={`http://127.0.0.1:8000/${post.profile_pic}`}  width={100}/> 
+            <img className={styles.profile} src={`http://127.0.0.1:8000/${post.profile_pic}`}  alt='profile' width={100}/> 
             
             <div>
             <span  style={{'fontWeight' : '500'}} >{post.username}</span>
@@ -78,10 +87,11 @@ const handleLike = async()=>{
             </div>
             
             <div className={styles.icons} >
-              <p className={styles.icon}><img  src={like} width={15} onClick={handleLike}/><span>Like</span></p>
-               <p className={styles.icon}><img src={comment} width={20}/><span>comment</span></p>
-              <p className={styles.icon}><img src={repeat} width={20}/><span>Repost</span></p>
-               <p className={styles.icon}><img src={send} width={15}/><span>Send</span></p>
+            
+              <p className={styles.icon}>{post.count>0 ? <img  src={thumbup} width={20}  alt='like'/> : <img  src={like} width={15} onClick={() =>{handleLike(post.id)}} alt='like'/>}<span>{post.count} Like</span></p>
+               <p className={styles.icon}><img src={comment} width={20} alt='comment'/><span>comment</span></p>
+              <p className={styles.icon}><img src={repeat} width={20} alt='repost'/><span>Repost</span></p>
+               <p className={styles.icon}><img src={send} width={15} alt='send' /><span>Send</span></p>
           </div>
            </div>
           )

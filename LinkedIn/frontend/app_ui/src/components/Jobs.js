@@ -4,11 +4,11 @@ import styles from "./Jobs.module.css";
 import { Link } from 'react-router-dom';
 import JobDetails from "./JobDetails";
 
-const token = localStorage.getItem("token");
+
 export default function Jobs(){
     const [jobs,setJobs] = useState([])
     const [JobId,setJobID] = useState(null)
-    
+    const token = localStorage.getItem("token");
     const fetch_jobs = async () =>{
         const res = await axios.get("http://127.0.0.1:8000/fetch_jobs",{headers : {
           'Authorization' : `Bearer ${token}`

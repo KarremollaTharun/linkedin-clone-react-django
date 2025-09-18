@@ -1,21 +1,33 @@
+.logDiv{
+    background-color: #ffffff;
+    width: 600px;
+    height: 450px;
+    margin: 0 auto;
+     box-shadow: 0 0 0 1px rgba(140, 140, 140, 0.2), 
+            0 2px 3px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+}
+
 .header{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size: 25px;
    
 }
 
-.container{
+/* .container{
     width: 300px;
     margin: 30px auto;
-}
+} */
 
 
 .inputs{
-    padding: 15px;
+    padding: 20px;
     margin-bottom: 25px;
     border-radius: 5px;
     border: 1px solid gray;
-    width: 80%;
+    width: 45%;
 }
 
 
@@ -32,4 +44,10 @@
 
 .submitBtn:hover{
     background-color:#004182; 
+}
+
+.error{
+    color: rgb(240, 19, 19);
+    margin-top: -10px;
+    margin-left: 10px;
 }

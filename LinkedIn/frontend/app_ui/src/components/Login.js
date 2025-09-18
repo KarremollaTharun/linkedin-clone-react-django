@@ -12,7 +12,7 @@ export default function Login({children}){
     const [email,setEmail] = useState('')
     const navigate = useNavigate();
     const [Error,setError] = useState('')
-
+    
     const handleLogin = async ()=>{
    
      
@@ -29,19 +29,20 @@ export default function Login({children}){
                 navigate("/Home")
             }
         catch(error){
-              setError(error)
-            console.log("error : ",error)
+              setError(error.response.data.error)
+            console.log("error : ",error.response.data.error)
         }
     }
 
     return (
-        <div >
+        <div className={styles.logDiv}>
            {children}
            <div className={styles.container}>
                 <h1 className={styles.header}>Login</h1>
                 <input className={styles.inputs} type="text" placeholder="email or username" value={email}  onChange={(e) => setEmail(e.target.value) }/><br/>
-                <input className={styles.inputs} type="password" placeholder="password"  value={password}  onChange={(e) => setPassword(e.target.value) } /><br></br>
                
+                <input className={styles.inputs} type="password" placeholder="password"  value={password}  onChange={(e) => setPassword(e.target.value) } /><br></br>
+                   {Error && <p className={styles.error}>{Error}</p>}
                 <button className = {styles.submitBtn} onClick={handleLogin}>Sign in</button><br></br><br></br>
                 <span>Doesn't have Account ?</span>&nbsp;<Link to="/Account">Sign Up</Link>
             </div>

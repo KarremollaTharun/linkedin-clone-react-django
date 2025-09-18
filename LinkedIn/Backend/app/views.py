@@ -27,17 +27,18 @@ from .decorators import jwt_required
 @jwt_required
 def like_post(request):
     id = request.user_id
-    # try :
-    data = json.loads(request.body)
-    post_id = data.get('post_id')
-    like = Likes(user_id = id , post_id = post_id)
-    like.save()
-    return JsonResponse({'message' : 'reached'})
-    # except:
-    #     return JsonResponse({'message' : 'eroor'},status=404)
+    try :
+        data = json.loads(request.body)
+        post_id = data.get('post_id')
+        like = Likes(user_id = id , post_id = post_id)
+        like.save()
+        return JsonResponse({'message' : 'reached'})
+    except:
+        return JsonResponse({'message' : 'already you liked this post'},status=409)
 
 @jwt_required
 def get_posts(request):
+    
     posts = Posts.objects.select_related('created_by').order_by('created_at')
     current_user = list(Profile.objects.filter(user_id = request.user.id).values())
     
@@ -45,6 +46,8 @@ def get_posts(request):
     for post in posts:
         profile = Profile.objects.filter(user_id = post.created_by).first()
         date_only = post.created_at.strftime("%Y-%m-%d %H:%M:%S")
+        count = Likes.objects.filter(post_id = post.id).count()
+        
         
         result.append({
             'id' : post.id,
@@ -53,7 +56,8 @@ def get_posts(request):
             'created_at' : date_only,
             'username' : post.created_by.username ,
             'profile_pic' : profile.pic.url if profile else 'media/defaults/defaultProfile.png',
-            'bio' : profile.bio if profile else ''
+            'bio' : profile.bio if profile else '',
+            'count' : count 
 
         })
         random.shuffle(result)
@@ -287,7 +291,7 @@ def verify_password(request):
             identifier = data.get("email")
             password = data.get("password")
         except:
-            return JsonResponse({"error": "Invalid JSON"}, status=400)
+            return JsonResponse({"error": "Invalid JSON"}, status=401)
         
         try:
             user = User.objects.get(Q(username = identifier) | Q(email = identifier))
@@ -295,7 +299,7 @@ def verify_password(request):
             username = user.username
             
         except:
-            return JsonResponse({"error": "User Doesn't Exist"}, status=400)
+            return JsonResponse({"error": "Invalid credentails"}, status=401)
         
         user = authenticate(request,username = username,password = password)
         
@@ -311,7 +315,7 @@ def verify_password(request):
 
             return JsonResponse({"token": token})
         else:
-            return JsonResponse({'error' : 'invalid credentails'},status = 400 )     
+            return JsonResponse({'error' : 'Invalid credentails'},status = 401 )     
 
         # if check_password(password, user.password):
         #     return JsonResponse({"message": "Login Successful"})

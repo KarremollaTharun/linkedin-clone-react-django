@@ -13,15 +13,15 @@ def jwt_required(view_func):
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
         token = auth_header.split(" ")[1]
-        print("Auth header:", auth_header)
-        print("Decoded payload:", jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"], options={"verify_exp": False}))
+        # print("Auth header:", auth_header)
+        # print("Decoded payload:", jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"], options={"verify_exp": False}))
 
 
         try:
             # 2️⃣ Decode JWT
             payload = jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
             # Add user info to request
-            print(payload)
+            # print(payload)
             request.user_id = payload.get("user_id")
             return view_func(request, *args, **kwargs)
 

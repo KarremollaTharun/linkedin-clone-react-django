@@ -47,16 +47,16 @@ export default function Account({ children }){
 
 
     return (
-        <div>
+        <div className={styles.accDiv}>
             {children }
-            <div className={styles.accDiv}>
+            <div style={{ width : '100%'}}>
                 <h2>Create Account</h2>
                 <input  style={{'marginBottom' : valid_name ? '10px' : '20px'}} className={styles.inputs} type="text" placeholder="username" value={username}  onChange={(e) => setUsername(e.target.value) }/>
-                { valid_name && <span style={{'color' : 'darkred'}}>{valid_name}</span>}<br/>
+                { valid_name && <span style={{'color' : 'red'}}>{valid_name}</span>}<br/>
                 <input style={{'marginBottom' : valid_email ? '10px' : '20px'}}  className={styles.inputs} type="email" placeholder="email" value={email}  onChange={(e) => setEmail(e.target.value) } /><br></br>
-               { valid_email && <span style={{'color' : 'darkred'}}>{valid_email}</span>}
+               { valid_email && <span style={{'color' : 'red'}}>{valid_email}</span>}
                 <input  style={{'marginBottom' : valid_password ? '10px' : '20px'}} className={styles.inputs} type="password" placeholder="password"  value={password}  onChange={(e) => setPassword(e.target.value) } /><br></br>
-                { valid_password && <span style={{'color' : 'darkred','marginBottom' : '100px'}}>{valid_password}</span>}
+                { valid_password && <span style={{'color' : 'red','marginBottom' : '100px'}}>{valid_password}</span>}
                
                
                 <div className={styles.checkbox}>
