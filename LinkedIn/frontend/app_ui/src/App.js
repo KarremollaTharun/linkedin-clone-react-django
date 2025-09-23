@@ -13,7 +13,7 @@ import Inbox from './components/Inbox';
 import Message from './components/Message';
 import Post from './components/Post';
 import JobDetails from './components/JobDetails';
-import Index from './components/Index';
+
 
 function App() {
  
@@ -25,7 +25,7 @@ function App() {
       
         <Routes>
           {/* public pages */}
-          <Route path='/Index' element={<Index />}></Route>
+         
           <Route path='/' element={<Main />}></Route>
           <Route path='/Login' element={
             <Login>

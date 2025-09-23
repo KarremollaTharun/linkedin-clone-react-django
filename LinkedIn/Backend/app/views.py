@@ -113,11 +113,12 @@ def fetch_all_users(request):
    
     search = request.GET.get('search')
     profiles = Profile.objects.select_related('user').filter(user__username__icontains= search)
+    print(profiles)
     
-   
     result = []
 
     for profile in profiles:
+        print('profile: ',profile)
         message = (Messages.objects.filter(sender_id = profile.user_id).order_by('-timestamp').values().first())
         # print(message['timestamp'])
         monthname = ''

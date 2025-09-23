@@ -22,7 +22,7 @@ export default function Inbox() {
         headers : {
             'Authorization' : `Bearer ${token}`
         }})
-            
+            console.log(res.data)
          setUsers(res.data.users)
          setCurrentUser(res.data.current_user)
     }catch(error){
