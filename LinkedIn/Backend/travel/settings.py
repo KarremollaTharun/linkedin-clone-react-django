@@ -70,10 +70,10 @@ WSGI_APPLICATION = 'travel.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'linkedin_mhnd',
-        'USER' : 'linkedin_mhnd_user',
-        'HOST' : 'dpg-d2u60eje5dus73eelv40-a.oregon-postgres.render.com',
-        'PASSWORD' : 'NYIFUaPbCn1MrUawSLpYv1kXlMfeu0Pc',
+        'NAME': 'username',
+        'USER' : 'user',
+        'HOST' : 'hostname',
+        'PASSWORD' : 'password',
         'PORT' : '5432',
         
     }
