@@ -8,7 +8,8 @@ __pycache__/
 # Virtual environment
 venv/
 env/
-
+id_rsa_newgithub
+id_rsa_newgithub.pub
 # Django
 db.sqlite3
 *.log
