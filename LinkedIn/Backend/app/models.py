@@ -58,10 +58,10 @@ class CustomUserCreationForm(UserCreationForm):
 
 class Saved(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='saved')
-    job = models.ForeignKey(Jobs,on_delete=models.CASCADE,related_name='job')
+    post = models.ForeignKey(Posts,on_delete=models.CASCADE,default=0)
 
     class Meta:
-        unique_together = ('user','job')
+        unique_together = ('user','post')
 
 
 class Likes(models.Model):
@@ -73,3 +73,8 @@ class Likes(models.Model):
     class Meta:
         unique_together = ('user','post')
     
+class Comment(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='comments')
+    post = models.ForeignKey(Posts,on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add= True)
+    cmnt = models.TextField(blank=True)

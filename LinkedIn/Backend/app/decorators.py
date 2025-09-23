@@ -6,13 +6,13 @@ from django.conf import settings
 def jwt_required(view_func):
     def wrapper(request, *args, **kwargs):
         # 1️⃣ Get Authorization header
-    
-        auth_header = request.headers.get("Authorization")
-        
-        if not auth_header or not auth_header.startswith("Bearer "):
+        token = request.COOKIES.get('access_token')
+        # auth_header = request.headers.get("Authorization")
+        #print('token: ',token)
+        if not token:
             return JsonResponse({"error": "Unauthorized"}, status=401)
 
-        token = auth_header.split(" ")[1]
+        # token = auth_header.split(" ")[1]
         # print("Auth header:", auth_header)
         # print("Decoded payload:", jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"], options={"verify_exp": False}))
 

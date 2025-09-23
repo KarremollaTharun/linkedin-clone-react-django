@@ -1,0 +1,10 @@
+body{
+    margin: 0;
+}
+
+div{
+display: grid;
+background-color: #ffffff;
+place-items: center;
+height: 200px;
+}

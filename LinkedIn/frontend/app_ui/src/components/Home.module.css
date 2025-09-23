@@ -46,6 +46,7 @@
     background-color: #FFFFFF;
     box-shadow: 0 0 0 1px rgba(140, 140, 140, 0.2), 
             0 2px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 10px;
 }
 .profile{
     width: 50px;

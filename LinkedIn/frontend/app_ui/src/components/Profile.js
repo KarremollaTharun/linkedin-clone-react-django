@@ -32,6 +32,7 @@ const fetch_user = async () => {
       const res = await axios.get("http://127.0.0.1:8000/user/",{headers : {
           'Authorization' : `Bearer ${token}`
         }});
+        console.log(res.data)
       setData(res.data.user);
       setBio(res.data.profile[0].bio)
       setProfilePic(res.data.profile[0].pic)

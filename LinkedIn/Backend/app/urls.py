@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import like_post,get_posts,Create_post,display_Msgs,send_message,fetch_all_users,verify_password,create_account,verify,log_out,fetch_jobs,new_job,apply,upload_profile,appied_Jobs,addBio,fetch_user
+from .views import add_comment,like_post,get_posts,Create_post,display_Msgs,send_message,fetch_all_users,verify_password,create_account,verify,log_out,fetch_jobs,new_job,apply,upload_profile,appied_Jobs,addBio,fetch_user
 
 urlpatterns =[
    
@@ -20,7 +20,8 @@ urlpatterns =[
     path('Create_post/',Create_post,name='Create_post'),
     path('display_Msgs/',display_Msgs,name='display_Msgs'),
     path('get_posts/',get_posts,name='get_posts'),
-    path('like_post',like_post)
+    path('like_post',like_post),
+    path('comment/',add_comment,name='comment')
 
 
 ]

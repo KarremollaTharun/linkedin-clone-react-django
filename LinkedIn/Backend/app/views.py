@@ -15,13 +15,23 @@ from django.http import JsonResponse, HttpResponse
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.views.decorators.csrf import csrf_exempt
-from .models import Jobs,Application,Profile,Messages,Posts,CustomUserCreationForm,Likes
+from .models import Jobs,Application,Profile,Messages,Posts,CustomUserCreationForm,Likes,Comment
 import datetime
 import re 
 import random
 import jwt
 from django.conf import settings
 from .decorators import jwt_required
+
+@csrf_exempt
+@jwt_required
+def add_comment(request):
+    data = json.loads(request.body)
+    post_id = data.get('post_id')
+    cmnt = data.get('cmnt')
+    comment = Comment(user_id = 1,post_id = 2,cmnt = 'Nice! Nice Nice')
+    comment.save()
+    return HttpResponse({'message' : 'Comment added'})
 
 @csrf_exempt
 @jwt_required
@@ -39,16 +49,19 @@ def like_post(request):
 @jwt_required
 def get_posts(request):
     
-    posts = Posts.objects.select_related('created_by').order_by('created_at')
+    posts = list(Posts.objects.select_related('created_by').prefetch_related('comment_set').order_by('created_at'))
     current_user = list(Profile.objects.filter(user_id = request.user.id).values())
+    # print(posts)
     
     result = []
     for post in posts:
+        comments = []
+        for comment in post.comment_set.all():
+            comments.append(comment.cmnt)
         profile = Profile.objects.filter(user_id = post.created_by).first()
         date_only = post.created_at.strftime("%Y-%m-%d %H:%M:%S")
         count = Likes.objects.filter(post_id = post.id).count()
-        
-        
+        liked = Likes.objects.filter(user_id = request.user_id,post_id = post.id).exists()
         result.append({
             'id' : post.id,
             'caption' : post.caption,
@@ -57,7 +70,9 @@ def get_posts(request):
             'username' : post.created_by.username ,
             'profile_pic' : profile.pic.url if profile else 'media/defaults/defaultProfile.png',
             'bio' : profile.bio if profile else '',
-            'count' : count 
+            'count' : count ,
+            'liked' : liked,
+             'comments' : comments
 
         })
         random.shuffle(result)
@@ -309,11 +324,19 @@ def verify_password(request):
                 "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=2),
                 "iat": datetime.datetime.now(datetime.timezone.utc),
             }
-            print(payload)
+            # print(payload)
             
             token = jwt.encode(payload, settings.SECRET_KEY, algorithm="HS256")
 
-            return JsonResponse({"token": token})
+            response = JsonResponse({"message": 'Login Successful'})
+            response.set_cookie(
+                 key="access_token",
+            value=token,
+            httponly=True,   
+            secure=True,    
+            samesite="Strict"
+            )
+            return response
         else:
             return JsonResponse({'error' : 'Invalid credentails'},status = 401 )     
 

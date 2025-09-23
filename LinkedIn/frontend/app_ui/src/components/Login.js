@@ -24,8 +24,8 @@ export default function Login({children}){
                         // "X-CSRFToken": csrfToken,
                     }
                 });
-                console.log(res.data.token);
-                localStorage.setItem("token",res.data.token)
+                // console.log(res.data.token);
+                // localStorage.setItem("token",res.data.token)
                 navigate("/Home")
             }
         catch(error){
