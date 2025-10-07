@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "./New_job.module.css"
 
 export default function New_Job(){
+     const API_URL = process.env.REACT_APP_API_URL
     const [Title,setTitle] = useState('')
     const [Company,setCompany] = useState('')
     const [Description,setDescription] = useState('')
@@ -18,7 +19,7 @@ export default function New_Job(){
        
         
         try{
-            const res = await axios.post('http://127.0.0.1:8000/new_job/',{Title,Company,Description,Salary,Location},{
+            const res = await axios.post(`${API_URL}/new_job/`,{Title,Company,Description,Salary,Location},{
                 withCredentials : true,
                 headers : {
                     "Content-Type" : "application/json",

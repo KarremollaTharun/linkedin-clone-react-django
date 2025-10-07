@@ -6,6 +6,7 @@ axios.defaults.withCredentials = true;
 
 
 export default function ProtectedRoute({ children }) {
+   const API_URL = process.env.REACT_APP_API_URL
   
 const token = localStorage.getItem("token");
   const [authData, setAuthData] = useState({isAuth : null, user : null});
@@ -15,7 +16,7 @@ const token = localStorage.getItem("token");
     const verifyUser = async () => {
       try {
         const res = await axios.get(
-          "http://127.0.0.1:8000/verify/",
+          `${API_URL}/verify/`,
           { withCredentials: true,
             headers : {
                'Authorization' : `Bearer ${token}`

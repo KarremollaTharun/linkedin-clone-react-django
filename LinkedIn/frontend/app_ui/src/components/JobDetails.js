@@ -7,6 +7,7 @@ import { useLocation } from "react-router-dom";
 const token = localStorage.getItem("token"); 
 
 export default function JobDetails(props){
+   const API_URL = process.env.REACT_APP_API_URL
         const location = useLocation();
         const [Job,setJob] = useState([])
         const [applied,setApplied] = useState(false)
@@ -16,7 +17,7 @@ export default function JobDetails(props){
 
         try{
       
-        const res = await axios.post('http://127.0.0.1:8000/apply/',{jobId},{
+        const res = await axios.post(`${API_URL}/apply/`,{jobId},{
             withCredentials : true,
             headers: {
           "Content-Type": "application/json",
@@ -31,7 +32,7 @@ export default function JobDetails(props){
 
         const fetch_job = async () => {
             
-            const res = await axios.get("http://127.0.0.1:8000/fetch_jobs",{params : {jobid : props.JobId},
+            const res = await axios.get(`${API_URL}/fetch_jobs`,{params : {jobid : props.JobId},
             headers : {
                    'Authorization' : `Bearer ${token}`
             }})

@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 const token = localStorage.getItem("token");
 
 export default function Inbox() {
+   const API_URL = process.env.REACT_APP_API_URL
     const [search,setSearch] = useState('')
     const [users,setUsers] = useState([])
     const [current_user,setCurrentUser] = useState('')
@@ -18,7 +19,7 @@ export default function Inbox() {
 
     const fetch_users = async() => {
       try {
-        const res = await axios.get("http://127.0.0.1:8000/all_users/",{params : {search : search},
+        const res = await axios.get(`${API_URL}/all_users/`,{params : {search : search},
         headers : {
             'Authorization' : `Bearer ${token}`
         }})

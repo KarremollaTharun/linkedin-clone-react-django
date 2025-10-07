@@ -12,13 +12,13 @@ import suitcase from './suitcase.png';
 
 
 export default function Layout( {children , user}){
-
+   const API_URL = process.env.REACT_APP_API_URL
     const navigate = useNavigate()
  const handleLogout = async () => {
 
     try {
            const res = await axios.post(
-        "http://127.0.0.1:8000/logout/",
+        `${API_URL}/logout/`,
         {},
         {
           withCredentials: true,

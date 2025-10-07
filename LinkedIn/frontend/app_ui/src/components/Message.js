@@ -8,6 +8,7 @@ import { useRef } from "react";
 const token = localStorage.getItem("token");
 
 export default function Message() {
+   const API_URL = process.env.REACT_APP_API_URL
     const [message,setMessage] = useState('')
     const location = useLocation();
     const { user,current_user } = location.state || {};
@@ -38,7 +39,7 @@ export default function Message() {
         }
         try {
       
-        const res = await axios.post("http://127.0.0.1:8000/send_message/",{receiver,message},{
+        const res = await axios.post(`${API_URL}/send_message/`,{receiver,message},{
            withCredentials : true,
                     headers : {
                         "Content-Type" : "application/json",
@@ -67,7 +68,7 @@ useEffect(() => {
      
         {user ? (
             <div className={styles.profile}>
-            <img style = {{'borderRadius':'50%' ,'marginRight' : '20px'}}src={`http://127.0.0.1:8000/${user.pic}`} alt="profile" width={60} height={60}/>
+            <img style = {{'borderRadius':'50%' ,'marginRight' : '20px'}}src={`${API_URL}${user.pic}`} alt="profile" width={60} height={60}/>
             <h2 style = {{'padding':'0px'}}>{user.username}</h2>
             </div> ) : (
                 <>

@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -8,10 +9,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-g6n(e618wz^#r32*$+3n(5&f1^nx&f(8ys(_3l#e(99w(u+qi$'
+SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = config('DEBUG')
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -63,24 +64,22 @@ TEMPLATES = [
 WSGI_APPLICATION = 'travel.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-#postgresql://linkedin_mhnd_user:NYIFUaPbCn1MrUawSLpYv1kXlMfeu0Pc@dpg-d2u60eje5dus73eelv40-a.oregon-postgres.render.com/linkedin_mhnd
 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'username',
-        'USER' : 'user',
-        'HOST' : 'hostname',
-        'PASSWORD' : 'password',
-        'PORT' : '5432',
+        'NAME': config('DATABASE_NAME'),
+        'USER' : config('DATABASE_USER'),
+        'HOST' : config('DATABASE_HOST'),
+        'PASSWORD' : config('DATABASE_PASSWORD'),
+        'PORT' : config('DATABASE_PORT'),
         
     }
 }
+
+FRONTEND_URL = config('FRONTEND_URL')
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
+  FRONTEND_URL,
      
 ]
 
@@ -95,9 +94,7 @@ CORS_ALLOW_HEADERS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "http://127.0.0.1:3000",
-    "http://localhost:3000",
-
+  FRONTEND_URL,
 ]
 CSRF_COOKIE_SECURE = False
 SESSION_COOKIE_SECURE = False

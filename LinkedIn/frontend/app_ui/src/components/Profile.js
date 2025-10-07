@@ -10,6 +10,7 @@ axios.defaults.withCredentials = true;
 const token = localStorage.getItem("token");
 
 export default function Profile() {
+   const API_URL = process.env.REACT_APP_API_URL
   const [data, setData] = useState({});
   const [bio, setBio] = useState('');
   const [file, setFile] = useState(null); 
@@ -29,7 +30,7 @@ export default function Profile() {
 
 const fetch_user = async () => {
     try {
-      const res = await axios.get("http://127.0.0.1:8000/user/",{headers : {
+      const res = await axios.get(`${API_URL}/user/`,{headers : {
           'Authorization' : `Bearer ${token}`
         }});
         console.log(res.data)
@@ -61,7 +62,7 @@ const fetch_user = async () => {
     formData.append("profilePic", file);
 
     try {
-      const res = await axios.post("http://127.0.0.1:8000/upload/", formData, {
+      const res = await axios.post(`${API_URL}/upload/`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
      
@@ -78,7 +79,7 @@ const fetch_user = async () => {
   };
 
   const addBio = async() => {
-    const res = await axios.post("http://127.0.0.1:8000/addBio/",{bio},{
+    const res = await axios.post(`${API_URL}/addBio/`,{bio},{
       withCredentials : true,
       headers : {
           "Content-Type" : "application/json",          
@@ -97,7 +98,7 @@ const fetch_user = async () => {
 <div style={{ textAlign: "center", marginBottom: "20px" }}>
 
   <img
-    src={ `http://127.0.0.1:8000/media/${profilePic}` }
+    src={ `${API_URL}/media/${profilePic}` }
     alt="Profile"
     style={{
       width: "150px",

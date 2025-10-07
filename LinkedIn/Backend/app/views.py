@@ -242,7 +242,6 @@ def new_job(request):
 
 
 @csrf_exempt
-@jwt_required
 def create_account(request):
     if request.method == 'POST':
 
@@ -297,12 +296,8 @@ def verify(request):
 # @api_view(["POST"])
 @csrf_exempt 
 def verify_password(request):
-
-
     if request.method == "POST":
-        
-        try:
-            
+        try:   
             data = json.loads(request.body)
             identifier = data.get("email")
             password = data.get("password")
@@ -340,12 +335,6 @@ def verify_password(request):
             return response
         else:
             return JsonResponse({'error' : 'Invalid credentails'},status = 401 )     
-
-        # if check_password(password, user.password):
-        #     return JsonResponse({"message": "Login Successful"})
-        # else:
-        #     return JsonResponse({"error": "Incorrect Password"}, status=400)
-
     return JsonResponse({"error": "Only POST allowed"}, status=405)
 
 

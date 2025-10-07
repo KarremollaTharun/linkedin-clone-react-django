@@ -4,6 +4,7 @@ import styles from "./Main.module.css";
 
  function Main(){
     
+    
     return (
         <div className={styles.mainDiv}>
             {/* <nav className={styles.navBar}> */}

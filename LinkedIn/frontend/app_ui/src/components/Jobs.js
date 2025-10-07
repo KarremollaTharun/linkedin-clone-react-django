@@ -6,11 +6,12 @@ import JobDetails from "./JobDetails";
 
 
 export default function Jobs(){
+     const API_URL = process.env.REACT_APP_API_URL
     const [jobs,setJobs] = useState([])
     const [JobId,setJobID] = useState(null)
     const token = localStorage.getItem("token");
     const fetch_jobs = async () =>{
-        const res = await axios.get("http://127.0.0.1:8000/fetch_jobs",{headers : {
+        const res = await axios.get(`${API_URL}/fetch_jobs`,{headers : {
           'Authorization' : `Bearer ${token}`
         }}) 
         setJobs(res.data.jobs)

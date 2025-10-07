@@ -10,6 +10,7 @@ axios.defaults.withCredentials = true;
 const token = localStorage.getItem("token");
 
 export default function Account({ children }){
+        const API_URL = process.env.REACT_APP_API_URL
     const [username,setUsername] = useState('')
     const [password,setPassword] = useState('')
     const [email,setEmail] = useState('')
@@ -24,7 +25,7 @@ export default function Account({ children }){
 
     const handSubmit = async () => {
         try {
-        const res = await axios.post("http://127.0.0.1:8000/create_acc/",
+        const res = await axios.post(`${API_URL}/create_acc/`,
             {username,email,password,is_recruiter},
             {
                 withCredentials : true,

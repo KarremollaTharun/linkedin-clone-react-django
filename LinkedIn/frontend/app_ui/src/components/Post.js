@@ -5,6 +5,7 @@ import imageicon from './imageicon.png';
 
 const token = localStorage.getItem("token");
 export default function Post(){
+   const API_URL = process.env.REACT_APP_API_URL
     const [feed,setFeed] = useState('')
     const [caption,setCaption] = useState('')
 
@@ -20,7 +21,7 @@ export default function Post(){
     formData.append('Caption',caption);
 
     try{
-    const res = await axios.post('http://127.0.0.1:8000/Create_post/',formData,{
+    const res = await axios.post(`${API_URL}/Create_post/`,formData,{
         headers: {
           "Content-Type": "multipart/form-data",
 

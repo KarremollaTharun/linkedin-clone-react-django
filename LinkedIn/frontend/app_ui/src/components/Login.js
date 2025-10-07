@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 axios.defaults.withCredentials = true; 
 
 export default function Login({children}){
+     const API_URL = process.env.REACT_APP_API_URL
     const [password,setPassword] = useState('')
     const [email,setEmail] = useState('')
     const navigate = useNavigate();
@@ -17,7 +18,7 @@ export default function Login({children}){
    
      
         try {
-                const res = await axios.post('http://127.0.0.1:8000/login/',{email, password},{
+                const res = await axios.post(`${API_URL}/login/`,{email, password},{
                     withCredentials : true,
                     headers : {
                         "Content-Type" : "application/json",

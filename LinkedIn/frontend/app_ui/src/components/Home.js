@@ -10,6 +10,7 @@ import thumbup from './thumb-up.png';
 
 
 export default function Home( {user}) {
+   const API_URL = process.env.REACT_APP_API_URL
   const [posts,setPosts] = useState([])
   const [show, setShow] = useState(false)
   const [current_user,setCurrentUser] = useState([])
@@ -17,7 +18,7 @@ export default function Home( {user}) {
   
 const token = localStorage.getItem("token");
 const getPosts = async() => {
-  const res = await axios.get('http://127.0.0.1:8000/get_posts/',
+  const res = await axios.get(`${API_URL}/get_posts/`,
     { headers : {
       'Authorization' : `Bearer ${token}`
     }}
@@ -34,7 +35,7 @@ useEffect(() => {
 
 const handleLike = async(post_id)=>{
   try{
-  const res = await axios.post('http://127.0.0.1:8000/like_post',{post_id},{
+  const res = await axios.post(`${API_URL}/like_post`,{post_id},{
     headers : {  
         'Authorization' : `Bearer ${token}`
     }
